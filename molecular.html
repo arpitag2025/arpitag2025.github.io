@@ -1,1 +1,49 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Molecular Activity Prediction | Arpita Godbole</title><link rel="stylesheet" href="style.css"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet"></head><body><main class="case"><a class="back" href="index.html#work">← Back to projects</a><header class="casehead"><small>DATA MINING · REGRESSION</small><h1>Molecular Activity Prediction</h1><p class="lead">A machine-learning pipeline for predicting molecular pIC50 while searching for compact, useful subsets among hundreds of chemical descriptors.</p><div class="meta"><span>385 DESCRIPTORS</span><span>MULTIPLE LINEAR REGRESSION</span><span>GENETIC-ALGORITHM-INSPIRED SEARCH</span></div></header><section><h2>The problem</h2><div class="copy">Molecular datasets can contain hundreds of descriptors. Using every descriptor can increase complexity and introduce weak features, so this project asks whether smaller subsets can retain useful predictive information.</div></section><section><h2>Pipeline</h2><div class="copy"><div class="flow"><span>Raw Data</span>→<span>Clean + pIC50</span>→<span>Standardize</span>→<span>Feature Subsets</span>→<span>MLR</span>→<span>Validation</span></div></div></section><section><h2>Feature search</h2><div class="copy">Candidate models are represented as binary vectors identifying selected descriptors. An initial population of 50 candidates is evaluated, stronger candidates become parents, and crossover generates new feature combinations while random candidates preserve diversity.</div></section><section><h2>Evaluation</h2><div class="copy"><ul><li>R² for training fit</li><li>Q² using leave-one-out cross-validation</li><li>Validation predictive R²</li><li>Test predictive R² on unseen data</li><li>Fitness score balancing prediction error and model complexity</li></ul></div></section><a class="back" href="https://github.com/arpitag2025/molecular-activity-prediction">View source on GitHub ↗</a></main></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Molecular Activity Prediction | Arpita Godbole</title><link rel="stylesheet" href="style.css"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: dark;
+    --ink: #f0f4ed;
+    --muted: #becbc0;
+    --accent: #b5d5b6;
+    --sage: #101813;
+    --line: #3a5140;
+  }
+
+  .casehead { grid-template-columns: minmax(0, 1fr) minmax(220px, .48fr); align-items: center; gap: 32px; }
+  .casehead h1 { font-size: clamp(2.75rem, 6vw, 4.75rem); line-height: 1.05; margin: .2em 0; }
+  .casehead .lead { margin: 0 0 1.4rem; }
+  .meta, .flow { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
+  .meta span, .flow span { border: 1px solid var(--line); background: #1a271e; padding: .25rem .55rem; }
+  .meta { font: 700 .68rem/1.5 'DM Sans', Arial, sans-serif; letter-spacing: .05em; color: var(--accent); }
+  .case > .back:last-child { display: inline-block; margin-top: 2rem; }
+  .back:hover { text-decoration: underline; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+  .ascii-bloom {
+    margin: 0;
+    padding: 1.5rem 0;
+    border: 1px solid var(--line);
+    background: radial-gradient(ellipse at 50% 42%, #233126, #101813 78%);
+    color: #e7cb86;
+    text-align: center;
+    font: 600 clamp(8px, 1.05vw, 12px)/1 monospace;
+  }
+  .ascii-bloom span { display: block; white-space: pre; }
+  .ascii-bloom .stem { color: var(--accent); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ascii-bloom span { animation: bloom-in .65s ease-out both; animation-delay: calc(var(--step) * 65ms); }
+    @keyframes bloom-in {
+      from { opacity: 0; transform: translateY(5px) scaleX(.25); }
+      to { opacity: 1; transform: translateY(0) scaleX(1); }
+    }
+  }
+  @media (max-width: 820px) {
+    .casehead { grid-template-columns: minmax(0, 1fr); }
+    .ascii-bloom { width: min(100%, 330px); justify-self: center; font-size: 10px; }
+  }
+</style>
+</head><body><main class="case"><a class="back" href="index.html#work">← Back to projects</a><header class="casehead">
+<div><small>DATA MINING · REGRESSION</small><h1>Molecular Activity Prediction</h1><p class="lead">A machine-learning pipeline for predicting molecular pIC50 while searching for compact, useful subsets among hundreds of chemical descriptors.</p><div class="meta"><span>385 DESCRIPTORS</span><span>MULTIPLE LINEAR REGRESSION</span><span>GENETIC-ALGORITHM-INSPIRED SEARCH</span></div></div>
+<pre class="ascii-bloom" aria-hidden="true"><span style="--step:21">                               </span><span style="--step:20">              +++              </span><span style="--step:19">       +++    .#*    +++       </span><span style="--step:18">       +#*:+ +:.#+ +#*#+       </span><span style="--step:17">        +#*:.+*:.+*:.:+        </span><span style="--step:16">  ++:.#+++#*:.#*:.:*#+++#.:++  </span><span style="--step:15">    +:.#*:.#*@@@@@.:*#.:*#+    </span><span style="--step:14">        ++:.@@@@@@@.:++        </span><span style="--step:13">    +#*:.#*:.@@@@@*#.:*#.:+    </span><span style="--step:12">  ++:.#+++#*:.:*#.:*#+++#.:++  </span><span style="--step:11">        +:.:*+.:*+.:*#+        </span><span style="--step:10">       +#*#+ +#.:+ +:*#+       </span><span style="--step:9">       +++    *#.    +++       </span><span style="--step:8">              +++              </span><span style="--step:7">                               </span><span class="stem" style="--step:6">               |               </span><span class="stem" style="--step:5">               |    .          </span><span class="stem" style="--step:4">               | .:*           </span><span class="stem" style="--step:3">               |:*             </span><span class="stem" style="--step:2">           *:. |               </span><span class="stem" style="--step:1">            :*.|               </span><span class="stem" style="--step:0">               |               </span></pre>
+</header><section><h2>The problem</h2><div class="copy">Molecular datasets can contain hundreds of descriptors. Using every descriptor can increase complexity and introduce weak features, so this project asks whether smaller subsets can retain useful predictive information.</div></section><section><h2>Pipeline</h2><div class="copy"><div class="flow"><span>Raw Data</span>→<span>Clean + pIC50</span>→<span>Standardize</span>→<span>Feature Subsets</span>→<span>MLR</span>→<span>Validation</span></div></div></section><section><h2>Feature search</h2><div class="copy">Candidate models are represented as binary vectors identifying selected descriptors. An initial population of 50 candidates is evaluated, stronger candidates become parents, and crossover generates new feature combinations while random candidates preserve diversity.</div></section><section><h2>Evaluation</h2><div class="copy"><ul><li>R² for training fit</li><li>Q² using leave-one-out cross-validation</li><li>Validation predictive R²</li><li>Test predictive R² on unseen data</li><li>Fitness score balancing prediction error and model complexity</li></ul></div></section><a class="back" href="https://github.com/arpitag2025/molecular-activity-prediction">View source on GitHub ↗</a></main></body></html>
