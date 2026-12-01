@@ -16,54 +16,6 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css?v=5a95bbf" />
-      <style>
-      .hero .hero-name {
-        display: inline;
-      }
-
-      .hero .hero-content {
-        position: relative;
-        max-width: none;
-      }
-
-      .hero-lily {
-        display: block;
-        width: min(100%, 380px);
-        height: auto;
-        margin: 1rem auto;
-        pointer-events: none;
-      }
-
-      @media (min-width: 860px) {
-        .hero .hero-content {
-          min-height: 390px;
-          padding-right: 43%;
-        }
-
-        .hero-lily {
-          position: absolute;
-          top: 50%;
-          right: 0;
-          width: 43%;
-          max-width: 490px;
-          margin: 0;
-          transform: translateY(-50%);
-        }
-      }
-
-      @media (prefers-reduced-motion: no-preference) {
-        .hero-lily {
-          animation: flower-wave 2.4s ease-in-out 2;
-          transform-origin: 50% 91%;
-        }
-
-        @keyframes flower-wave {
-          0%, 100% { rotate: 0deg; }
-          25% { rotate: -7deg; }
-          75% { rotate: 7deg; }
-        }
-      }
-    </style>
   </head>
   <body>
     <header>
@@ -78,14 +30,11 @@
     </header>
     <main id="top">
       <section class="hero">
-        <div class="hero-content">
+        <div>
           <h1>
             Hi, I'm
-            <span class="hero-name">
-              <em>Arpita.</em>
-            </span>
+            <em>Arpita.</em>
           </h1>
-          <canvas class="hero-lily" width="720" height="650" aria-hidden="true"></canvas>
           <h2>Data Science M.S. Student &amp; Aspiring Data Engineer</h2>
           <p class="lead">
             I build practical data systems that turn raw information into useful
@@ -261,61 +210,5 @@
     </footer>
     <script src="script.js"></script>
 
-    <script>
-      (() => {
-        const canvas = document.querySelector(".hero-lily");
-        const display = canvas.getContext("2d");
-        const grid = document.createElement("canvas");
-        grid.width = 72;
-        grid.height = 50;
-        const pixels = grid.getContext("2d", { willReadFrequently: true });
-        if (!display || !pixels) return;
-
-        function ellipse(x, y, radiusX, radiusY, angle, color) {
-          pixels.beginPath();
-          pixels.ellipse(x, y, radiusX, radiusY, angle, 0, Math.PI * 2);
-          pixels.fillStyle = color;
-          pixels.fill();
-        }
-
-        // The green stem and leaves sit behind the flower head.
-        pixels.strokeStyle = "#86a574";
-        pixels.lineWidth = 1.5;
-        pixels.beginPath();
-        pixels.moveTo(35, 46);
-        pixels.bezierCurveTo(37, 38, 34, 32, 36, 20);
-        pixels.stroke();
-        ellipse(29, 36, 8, 2.3, 0.46, "#86a574");
-        ellipse(42, 39, 7, 2.1, -0.49, "#a0ad72");
-
-        const centerX = 36;
-        const centerY = 18;
-        for (let i = 0; i < 11; i++) {
-          const angle = i * Math.PI * 2 / 11 - Math.PI / 2;
-          const x = centerX + 14 * Math.cos(angle);
-          const y = centerY + 10 * Math.sin(angle);
-          const direction = Math.atan2(y - centerY, x - centerX);
-          ellipse(x, y, 8, 2.9, direction, i % 2 ? "#e2c9a4" : "#fff0d3");
-        }
-
-        ellipse(centerX, centerY, 7, 5, 0, "#d59c43");
-        ellipse(centerX - 0.7, centerY - 0.6, 5.3, 3.6, 0, "#f3c45e");
-
-        const { data } = pixels.getImageData(0, 0, grid.width, grid.height);
-        const glyphs = ".:+*#%@";
-        display.font = "600 15px monospace";
-        display.textBaseline = "top";
-        for (let y = 0; y < grid.height; y++) {
-          for (let x = 0; x < grid.width; x++) {
-            const offset = (y * grid.width + x) * 4;
-            const [red, green, blue, alpha] = data.subarray(offset, offset + 4);
-            if (alpha < 65) continue;
-            const shade = Math.min(6, Math.floor((red + green + blue) * alpha / 28500));
-            display.fillStyle = `rgba(${red}, ${green}, ${blue}, ${alpha / 255})`;
-            display.fillText(glyphs[shade], x * 10, y * 13);
-          }
-        }
-      })();
-    </script>
   </body>
 </html>
