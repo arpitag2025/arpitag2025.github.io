@@ -50,6 +50,19 @@
           transform: translateY(-50%);
         }
       }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .hero-lily {
+          animation: flower-wave 2.4s ease-in-out 2;
+          transform-origin: 50% 91%;
+        }
+
+        @keyframes flower-wave {
+          0%, 100% { rotate: 0deg; }
+          25% { rotate: -7deg; }
+          75% { rotate: 7deg; }
+        }
+      }
     </style>
   </head>
   <body>
@@ -247,7 +260,8 @@
       JavaScript
     </footer>
     <script src="script.js"></script>
-      <script>
+
+    <script>
       (() => {
         const canvas = document.querySelector(".hero-lily");
         const display = canvas.getContext("2d");
@@ -257,98 +271,50 @@
         const pixels = grid.getContext("2d", { willReadFrequently: true });
         if (!display || !pixels) return;
 
-        const motion = matchMedia("(prefers-reduced-motion: reduce)");
-        const shades = ".:+*#%@";
-        // Rounded petal contours, drawn from the back toward the center.
-        const petals = [
-          [39, 39, 23, 14, 23, 2, 38, 2, 54, 1, 50, 24, 41, 39],
-          [39, 39, 24, 35, 1, 23, 2, 14, 3, 7, 23, 7, 30, 22, 35, 30, 37, 36, 39, 39],
-          [40, 39, 49, 35, 68, 32, 70, 20, 73, 7, 56, 10, 51, 16, 46, 22, 44, 30, 40, 39],
-          [39, 39, 29, 37, 28, 26, 31, 21, 36, 15, 43, 19, 42, 28, 42, 33, 41, 37, 39, 39],
-          [40, 39, 41, 28, 43, 15, 49, 14, 57, 12, 59, 21, 53, 27, 50, 31, 43, 35, 40, 39],
-          [39, 39, 31, 39, 15, 38, 16, 34, 16, 29, 25, 32, 30, 33, 33, 34, 36, 36, 39, 39],
-          [39, 39, 27, 41, 6, 50, 5, 45, 3, 36, 11, 34, 21, 35, 30, 35, 36, 37, 39, 39],
-          [39, 39, 36, 44, 28, 48, 23, 46, 18, 43, 24, 38, 30, 37, 33, 36, 36, 37, 39, 39],
-        ];
-
-        function drawPetal(points, index, progress) {
-          const opening = Math.min(1, Math.max(0, (progress - index * 0.045) * 1.7));
-          const spread = 0.08 + 0.92 * (1 - (1 - opening) ** 3);
-          const [baseX, baseY] = points;
-          const tipX = baseX + (points[7] - baseX) * spread;
-          const tipY = baseY + (points[8] - baseY) * spread;
-          const gradient = pixels.createLinearGradient(baseX, baseY, tipX, tipY);
-          gradient.addColorStop(0, "#77372f");
-          gradient.addColorStop(0.50, index % 2 === 0 ? "#c37954" : "#d99063");
-          gradient.addColorStop(0.84, "#f4c28e");
-          gradient.addColorStop(1, "#ffebbc");
-
+        function ellipse(x, y, radiusX, radiusY, angle, color) {
           pixels.beginPath();
-          pixels.moveTo(baseX, baseY);
-          for (let i = 2; i < points.length; i += 6) {
-            pixels.bezierCurveTo(
-              baseX + (points[i] - baseX) * spread,
-              baseY + (points[i + 1] - baseY) * spread,
-              baseX + (points[i + 2] - baseX) * spread,
-              baseY + (points[i + 3] - baseY) * spread,
-              baseX + (points[i + 4] - baseX) * spread,
-              baseY + (points[i + 5] - baseY) * spread
-            );
-          }
-          pixels.closePath();
-          pixels.fillStyle = gradient;
+          pixels.ellipse(x, y, radiusX, radiusY, angle, 0, Math.PI * 2);
+          pixels.fillStyle = color;
           pixels.fill();
-          pixels.strokeStyle = "#261313";
-          pixels.lineWidth = 0.55;
-          pixels.stroke();
         }
 
-        function draw(progress) {
-          pixels.clearRect(0, 0, grid.width, grid.height);
-          pixels.strokeStyle = "#a4a875";
-          pixels.lineWidth = 1.2;
-          pixels.beginPath();
-          pixels.moveTo(39, 39);
-          pixels.bezierCurveTo(44, 38, 48, 43, 45, 49);
-          pixels.stroke();
+        // The green stem and leaves sit behind the flower head.
+        pixels.strokeStyle = "#86a574";
+        pixels.lineWidth = 1.5;
+        pixels.beginPath();
+        pixels.moveTo(35, 46);
+        pixels.bezierCurveTo(37, 38, 34, 32, 36, 20);
+        pixels.stroke();
+        ellipse(29, 36, 8, 2.3, 0.46, "#86a574");
+        ellipse(42, 39, 7, 2.1, -0.49, "#a0ad72");
 
-          petals.forEach((points, index) => drawPetal(points, index, progress));
-
-          const { data } = pixels.getImageData(0, 0, grid.width, grid.height);
-          display.clearRect(0, 0, canvas.width, canvas.height);
-          display.font = "600 14px monospace";
-          display.textBaseline = "top";
-          for (let y = 0; y < grid.height; y++) {
-            for (let x = 0; x < grid.width; x++) {
-              const i = (y * grid.width + x) * 4;
-              const [red, green, blue, alpha] = data.subarray(i, i + 4);
-              if (alpha < 45) continue;
-              const shade = Math.min(6, Math.floor((red + green + blue) * alpha / 28000));
-              display.fillStyle = "rgba(" + red + "," + green + "," + blue + "," + alpha / 255 + ")";
-              display.fillText(shades[shade], x * 10, y * 13);
-            }
-          }
+        const centerX = 36;
+        const centerY = 18;
+        for (let i = 0; i < 11; i++) {
+          const angle = i * Math.PI * 2 / 11 - Math.PI / 2;
+          const x = centerX + 14 * Math.cos(angle);
+          const y = centerY + 10 * Math.sin(angle);
+          const direction = Math.atan2(y - centerY, x - centerX);
+          ellipse(x, y, 8, 2.9, direction, i % 2 ? "#e2c9a4" : "#fff0d3");
         }
 
-        let frame;
-        function bloom() {
-          cancelAnimationFrame(frame);
-          if (motion.matches) {
-            draw(1);
-            return;
-          }
-          const start = performance.now();
-          draw(0);
-          function tick(now) {
-            const progress = Math.min(1, (now - start) / 3000);
-            draw(progress);
-            if (progress < 1) frame = requestAnimationFrame(tick);
-          }
-          frame = requestAnimationFrame(tick);
-        }
+        ellipse(centerX, centerY, 7, 5, 0, "#d59c43");
+        ellipse(centerX - 0.7, centerY - 0.6, 5.3, 3.6, 0, "#f3c45e");
 
-        motion.addEventListener("change", bloom);
-        bloom();
+        const { data } = pixels.getImageData(0, 0, grid.width, grid.height);
+        const glyphs = ".:+*#%@";
+        display.font = "600 15px monospace";
+        display.textBaseline = "top";
+        for (let y = 0; y < grid.height; y++) {
+          for (let x = 0; x < grid.width; x++) {
+            const offset = (y * grid.width + x) * 4;
+            const [red, green, blue, alpha] = data.subarray(offset, offset + 4);
+            if (alpha < 65) continue;
+            const shade = Math.min(6, Math.floor((red + green + blue) * alpha / 28500));
+            display.fillStyle = `rgba(${red}, ${green}, ${blue}, ${alpha / 255})`;
+            display.fillText(glyphs[shade], x * 10, y * 13);
+          }
+        }
       })();
     </script>
   </body>
